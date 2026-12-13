@@ -56,45 +56,52 @@
 <body>
 <main>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 2 November 2026</p>
+    <p class="updated">Last updated: 13 December 2026</p>
 
-    <p>This privacy policy applies to the <strong>Rotate &ndash; trail bound</strong> app for Android and iOS (the &ldquo;App&rdquo;) published by Alben Risdev (the &ldquo;Developer&rdquo;).</p>
+    <p>This privacy policy applies to the <strong>Rotate &ndash; trail bound</strong> app for Android and iOS (the &ldquo;App&rdquo;) published by Alben Risdev (the &ldquo;Developer&rdquo;). It covers version 2.0 and the earlier version 1.0; where they differ, it says so.</p>
 
     <h2>Summary</h2>
-    <p>Rotate does not collect, transmit, or share any personal information. It has no accounts, no servers, no analytics, no advertising, and no tracking. Everything the App stores stays on your device.</p>
+    <p>The Developer does not collect or receive any personal information through Rotate. The App has no accounts, no servers of its own, no analytics, no advertising, and no tracking. Your progress and settings stay on your device. The App plays fully offline; from version 2.0, it uses a connection only for the optional purchase, which goes through Google Play or the App Store.</p>
 
     <h2>Data the App handles</h2>
+    <p>All of this is kept in the App&rsquo;s own storage on your device:</p>
     <ul>
-        <li><strong>Progress</strong> &mdash; the stars you earn on each level, the relics you collect, and the level you had open. Stored locally: <code>SharedPreferences</code> on Android, <code>UserDefaults</code> on iOS.</li>
-        <li><strong>Unfinished puzzles</strong> &mdash; the moves of any level you have not yet solved, so it resumes where you left it. Stored locally in the same way, and removed when the level is solved or the progress is reset.</li>
-        <li><strong>Settings</strong> &mdash; sound effects, music, haptics, and the chapter gates option. Stored locally in the same way.</li>
+        <li><strong>Progress</strong> &mdash; your stars and best results on each level. Version 1.0 also keeps the relics you collect and the level you had open.</li>
+        <li><strong>Unfinished puzzles</strong> &mdash; the moves of any level you have not yet solved, so it resumes where you left it.</li>
+        <li><strong>Settings</strong> &mdash; your choices in the App&rsquo;s settings, such as sound, music, haptics, difficulty, text size, and language.</li>
+        <li><strong>The purchase</strong> (version 2.0) &mdash; whether the full trail has been bought.</li>
+        <li><strong>A technical log</strong> (version 2.0) &mdash; the App version, the device and system it runs on, and any errors. The App never sends it anywhere.</li>
     </ul>
+
+    <h2>Purchases</h2>
+    <p>In version 2.0, chapters I and II are free, and one optional purchase opens chapters III to X. Google Play or the App Store takes the payment and handles your payment details under its own privacy policy: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>. The App learns only the price and whether the purchase is owned or pending. It does not receive your name or payment details.</p>
+    <p>Google and Apple give the Developer sales and financial reports, and Google Play shows the Developer a record of each order. The Developer uses these only for accounting, refunds, and support.</p>
 
     <h2>Backups</h2>
     <p>Your progress and settings may be included in your device&rsquo;s own backups: Google&rsquo;s backup on Android, and iCloud or a computer backup on iOS. Those backups are controlled by you and by Google or Apple. The Developer does not receive them.</p>
 
-    <h2>Permissions the App requests</h2>
+    <h2>Permissions the App uses</h2>
     <ul>
-        <li><strong>Android</strong> &mdash; <code>VIBRATE</code>, for haptic feedback on puzzle events. The App requests no other permissions.</li>
-        <li><strong>iOS</strong> &mdash; the App requests no permissions. The compass needle uses the device&rsquo;s compass heading. The App does not read or store your location.</li>
+        <li><strong>Android</strong> &mdash; <code>VIBRATE</code>, for haptic feedback. Version 2.0 adds <code>com.android.vending.BILLING</code>, <code>INTERNET</code>, and <code>ACCESS_NETWORK_STATE</code>, which come with Google Play&rsquo;s billing library, for the purchase.</li>
+        <li><strong>iOS</strong> &mdash; the App requests no permissions. In version 1.0, the compass needle uses the device&rsquo;s compass heading; the App does not read or store your location. Version 2.0 has no compass.</li>
     </ul>
 
     <h2>What the App does not do</h2>
     <ul>
-        <li>No network requests. The App works fully offline.</li>
-        <li>No advertising, advertising identifiers, analytics, crash reporting, or third-party SDKs.</li>
+        <li>No advertising, advertising identifiers, or analytics.</li>
+        <li>No third-party SDKs, other than Google Play&rsquo;s billing library in version 2.0 on Android. That library connects to Google and may send Google technical information about how it is working.</li>
         <li>No accounts, sign-in, or cloud sync of your progress.</li>
-        <li>No sharing of data with anyone.</li>
+        <li>No selling of data, and no sharing of your progress or settings with anyone.</li>
     </ul>
 
     <h2>Children</h2>
-    <p>The App is not directed at children, and it does not collect personal information from anyone, including children.</p>
+    <p>The App is not directed at children, and the Developer does not collect personal information through it from anyone, including children.</p>
 
     <h2>Changes to this policy</h2>
     <p>If this policy changes, the updated version will be published at this URL with a new &ldquo;Last updated&rdquo; date.</p>
 
     <h2>Contact</h2>
-    <p>Questions about this policy can be sent to <a href="mailto:albenrisdev@gmail.com">albenrisdev@gmail.com</a>.</p>
+    <p>Questions about this policy can be sent to <a href="mailto:albenrisdev@gmail.com">albenrisdev@gmail.com</a>. If you write, your email address and message are used only to answer you.</p>
 
     <footer>
         &copy; 2026 Alben Risdev
