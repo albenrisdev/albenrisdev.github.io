@@ -1,0 +1,21 @@
+BLACK ROOST
+Race the falling tide
+
+Hover racing where the sea is part of the track. Every lap the tide falls, and the drowned low road that costs you time on lap one is the fastest way home by lap three.
+
+Platforms: iPhone and iPad (iOS and iPadOS 15 or later), and Macs with Apple silicon through the App Store
+Price: free. No ads, no purchases, no account, no data collected
+Released: 28 December 2026
+Developer: Alben Isayev (albenrisdev)
+Genre: arcade racing
+Players: 1, or 2 to 6 on the same Wi-Fi
+Languages: English, Simplified Chinese, Russian, Spanish, Portuguese, Turkish, Bulgarian, Arabic, Italian, German, Japanese, Indonesian, Korean
+Controls: touch, gamepad or keyboard
+Made with: Godot Engine and Blender
+
+App Store: https://apps.apple.com/app/id6852558155
+Trailer: https://youtu.be/1FVz_ihemGI
+Web page: https://albenrisdev.co.uk/blackroost/
+Contact: albenrisdev@gmail.com
+
+You may use the pictures and the icon in articles and videos about the game.

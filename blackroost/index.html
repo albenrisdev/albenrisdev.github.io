@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Roost: race the falling tide</title>
+<meta name="description" content="A free hover racing game for iPhone and iPad where the sea is part of the track. No ads, no purchases, no account.">
+<meta name="apple-itunes-app" content="app-id=6852558155">
+<meta property="og:title" content="Black Roost: race the falling tide">
+<meta property="og:description" content="Free hover racing for iPhone and iPad. The flooded road on lap one is the fastest road by lap three.">
+<meta property="og:image" content="https://albenrisdev.co.uk/blackroost/images/card.jpg">
+<meta property="og:url" content="https://albenrisdev.co.uk/blackroost/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://albenrisdev.co.uk/blackroost/">
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face { font-family: Chakra; src: url(images/chakra_petch_bold.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Chakra; src: url(images/chakra_petch_medium.woff2); font-weight: 500; font-display: swap; }
+:root { color-scheme: dark; --ink: #0f2226; --deep: #16343a; --paper: #f4efe2; --buff: #f0b23c; --teal: #4fe8c0; --signal: #ff6a3c; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 500 17px/1.6 Chakra, "Avenir Next", "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.band { padding: clamp(36px, 5vw, 72px) max(5vw, 18px); }
+.in { max-width: 1240px; margin: 0 auto; }
+h1, h2 { line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(40px, 7vw, 84px); }
+h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 16px; }
+h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; color: var(--buff); }
+p { max-width: 62ch; margin: 0 0 16px; }
+.tide { position: relative; height: min(68vh, 760px); min-height: 380px; overflow: hidden; background: var(--deep); --at: 50%; }
+.tide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tide .dry { clip-path: inset(0 0 0 var(--at)); }
+.tide i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 4px; margin-left: -2px; background: var(--paper); pointer-events: none; }
+.tide i::after { content: "\2194"; position: absolute; top: 62%; left: 50%; width: 52px; height: 52px; margin: -26px; background: var(--paper); color: var(--ink); font: 700 26px/50px system-ui; text-align: center; clip-path: polygon(20% 0, 100% 0, 100% 80%, 80% 100%, 0 100%, 0 20%); }
+.tide input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.tide:focus-within { outline: 3px solid var(--teal); outline-offset: -3px; }
+.tide b { position: absolute; top: 20px; padding: 6px 14px; background: rgb(15 34 38 / .82); font-size: clamp(15px, 2vw, 20px); line-height: 1.3; pointer-events: none; }
+.tide b:nth-of-type(1) { left: max(5vw, 18px); } .tide b:nth-of-type(2) { right: max(5vw, 18px); text-align: right; }
+.tide b span { display: block; color: var(--buff); font-size: .8em; }
+.lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; }
+.lead p { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; margin: 16px 0 0; }
+.go { display: inline-block; padding: 16px 30px; background: var(--signal); color: var(--ink); font-weight: 700; font-size: 21px; line-height: 1.2; text-decoration: none; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.go:hover, .go:focus-visible { background: var(--paper); }
+.small { font-size: 15px; margin: 12px 0 0 !important; }
+.deep { background: var(--deep); }
+.three, .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px; }
+.shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; margin-top: 32px; }
+figure { margin: 0; } figcaption { font-size: 15px; margin-top: 6px; }
+.film { position: relative; display: block; }
+.film img { width: 100%; }
+.film span { position: absolute; left: 0; bottom: 0; padding: 14px 24px; background: var(--signal); color: var(--ink); font-weight: 700; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 32px 56px; align-items: center; }
+dl { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+dt { color: var(--buff); } dd { margin: 0; }
+footer { font-size: 15px; }
+@media (max-width: 720px) { .lead { grid-template-columns: minmax(0, 1fr); } .tide { height: 56vh; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="tide" id="tide">
+    <img src="images/lap1.webp" width="1800" height="828" alt="Lap 1: two hover racers skim over open sea. The road is somewhere below the water.">
+    <img class="dry" src="images/lap3.webp" width="1800" height="828" alt="Lap 3 at the same place: the water is gone and the racers speed down a dark road with glowing teal edges, between bare rocks.">
+    <i></i>
+    <b><span>Lap 1</span>Flooded</b><b><span>Lap 3</span>The fastest road</b>
+    <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare the same place on lap 1 and lap 3">
+  </div>
+  <div class="band"><div class="in lead">
+    <div><h1>Black Roost</h1><p>Hover racing where the sea is part of the track. Every lap the tide falls, and the drowned road that costs you time on lap one is the fastest way home by lap three.</p></div>
+    <div><a class="go" href="https://apps.apple.com/app/id6852558155">Get it on the App Store</a><p class="small">Free for iPhone and iPad, and for Macs with Apple silicon. No ads, no purchases, no account.</p></div>
+  </div></div>
+</header>
+<main>
+  <section class="band deep"><div class="in">
+    <h2>Which road is faster?</h2>
+    <p>Each course splits into a main road and a shorter low road. Water slows you down, but it also fills your surge. Knowing when to take the low road is the race.</p>
+    <div class="three">
+      <div><h3>Ten courses</h3>From an open lighthouse run to switchbacks between high walls, 5 to 9 km each.</div>
+      <div><h3>Cups and medals</h3>Five rivals at three levels, a Tide Cup over five or ten races, and four medals to win on every course.</div>
+      <div><h3>Two to six players</h3>Race friends on the same Wi-Fi. Rivals fill the empty places.</div>
+      <div><h3>Touch, gamepad or keyboard</h3>Steering help leans in only when a wall comes near.</div>
+      <div><h3>Easy on the stomach</h3>A calm setting turns off camera shake, tilt, zoom and speed blur.</div>
+      <div><h3>Thirteen languages</h3>And nothing is collected about you in any of them.</div>
+    </div>
+    <div class="shots">
+      <figure><img loading="lazy" src="images/high-stacks.webp" width="1200" height="552" alt="Racing past red basalt columns towards a low sun over the sea"><figcaption>High Stacks</figcaption></figure>
+      <figure><img loading="lazy" src="images/glass-bay.webp" width="1200" height="552" alt="A pack of racers at 500 km/h on the last lap, with the low road clear"><figcaption>Glass Bay</figcaption></figure>
+      <figure><img loading="lazy" src="images/crosswater.webp" width="1200" height="552" alt="Six racers bunch up on a bend above grey water"><figcaption>Crosswater</figcaption></figure>
+      <figure><img loading="lazy" src="images/menu.webp" width="1200" height="552" alt="The title menu, with a tide chart that asks which road is faster on each lap"><figcaption>The tide chart asks before you race</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="band"><div class="in two">
+    <a class="film" href="https://youtu.be/1FVz_ihemGI"><img loading="lazy" src="images/trailer.webp" width="1280" height="720" alt="A Black Roost racer at speed, from the trailer"><span>Watch the trailer, 32 seconds</span></a>
+    <div id="press"><h2>Press kit</h2>
+      <p>Writing about the game or making a video? You may use these pictures and the icon. <a href="press/black-roost-press-kit.zip">Download everything</a> or <a href="press/facts.txt">read the fact sheet</a>.</p>
+      <dl><dt>Released</dt><dd>28 December 2026</dd><dt>Needs</dt><dd>iOS or iPadOS 15</dd><dt>Price</dt><dd>Free</dd><dt>Made by</dt><dd>Alben Isayev, with Godot and Blender</dd><dt>Contact</dt><dd><a href="mailto:albenrisdev@gmail.com">albenrisdev@gmail.com</a></dd></dl>
+    </div>
+  </div></section>
+</main>
+<footer class="band deep"><div class="in"><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="../">chilithings</a></div></footer>
+<script>
+{ const t = document.getElementById('tide'), w = document.getElementById('wipe'); const set = () => t.style.setProperty('--at', w.value + '%'); w.addEventListener('input', set); set(); }
+</script>
+</body>
+</html>
